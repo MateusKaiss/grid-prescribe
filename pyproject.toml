@@ -7,12 +7,11 @@ authors = [{ name = "Mateus Kaiss", email = "mateus.kaiss@ufpr.br" }]
 requires-python = ">=3.11,<3.12"
 dependencies = [
   "pandas>=2.3.2",
-  "typer>=0.12",
 ]
 
 [project.scripts]
-# O comando de terminal será "grid-prescribe"
-grid-prescribe = "grid_prescribe.__main__:app"
+# comando de terminal
+grid-prescribe = "grid_prescribe.__main__:main"
 
 [build-system]
 requires = ["hatchling"]

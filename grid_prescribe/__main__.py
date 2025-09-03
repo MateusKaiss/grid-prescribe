@@ -1,15 +1,21 @@
 # src/grid_prescribe/__main__.py
-try:
-    from .cli import app 
-except Exception:
-    import sys
+from .cli import parse_args
+from . import __version__
 
-    def _fallback():
-        print("CLI ainda não implementada. Crie src/grid_prescribe/cli.py com `app` (Typer) ou ajuste o entry point.")
-        sys.exit(1)
 
-    if __name__ == "__main__":
-        _fallback()
-else:
-    if __name__ == "__main__":
-        app()
+def main(argv: list[str] | None = None) -> None:
+    args = parse_args(argv)
+
+    if args.version:
+        print(__version__)
+        return
+
+    if args.hello_name:
+        print(f"Olá, {args.hello_name}! 🚀")
+        return
+
+    print("Nada a fazer. Use --hello-name NOME ou --version (veja --help).")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,4 +1,3 @@
-# src/grid_prescribe/__init__.py
 from importlib.metadata import PackageNotFoundError, version as _version
 
 try:
