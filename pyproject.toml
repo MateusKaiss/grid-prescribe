@@ -1,0 +1,32 @@
+[project]
+name = "grid-prescribe"
+version = "0.1.0"
+description = "Manutenção prescritiva para equipamentos de transmissão (>=230 kV)"
+readme = "README.md"
+authors = [{ name = "Mateus Kaiss", email = "mateus.kaiss@ufpr.br" }]
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "pandas>=2.3.2",
+  "typer>=0.12",
+]
+
+[project.scripts]
+# O comando de terminal será "grid-prescribe"
+grid-prescribe = "grid_prescribe.__main__:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+  "mypy>=1.17.1",
+  "pre-commit>=4.3.0",
+  "pytest>=8.4.1",
+  "ruff>=0.12.11",
+  "watchfiles>=1.1.0",
+]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
